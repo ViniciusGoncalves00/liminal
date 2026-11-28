@@ -6,6 +6,7 @@ import { GPUScene } from "./raytracer/gpu/gpu-scene";
 import { GPUCamera } from "./raytracer/gpu/gpu-camera";
 import { Ambient } from "./raytracer/ambient";
 import { radToDeg } from "three/src/math/MathUtils.js";
+import { FirstPersonControls } from "./controller";
 
 export const SceneLayer = {
     Game: 0,
@@ -29,7 +30,7 @@ export class SceneManager {
     public gpuCamera: GPUCamera;
 
     private editorControls: OrbitControls;
-    private gameControls: OrbitControls;
+    private gameControls: FirstPersonControls;
     private previousPosition: THREE.Vector3 = new THREE.Vector3();
     private previousQuaternion: THREE.Quaternion = new THREE.Quaternion();
 
@@ -68,9 +69,8 @@ export class SceneManager {
         this.gameCamera.layers.disable(SceneLayer.Editor);
 
         this.editorControls = new OrbitControls(this.editorCamera, this.editorRenderer.domElement);
-
-        this.gameControls = new OrbitControls(this.gameCamera, this.gameCanvas);
-
+        this.gameControls = new FirstPersonControls(this.gameCamera, this.gameCanvas);
+        
         new TransformControls(this.editorCamera, this.editorRenderer.domElement);
 
         this.createHelpers();
