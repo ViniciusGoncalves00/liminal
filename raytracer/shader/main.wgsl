@@ -97,7 +97,7 @@ fn castRay(
         // Nenhuma interseção: contribuição do ambiente.
         if (!hasTriangle && !hasSphere) {
             if (bounce == 0) {
-                radiance += throughput * skyColor(direction) * skyData.sunIntensity;
+                radiance += throughput * skyColor(direction);
                 break;
             }
 
@@ -116,24 +116,20 @@ fn castRay(
             );
 
             if (hasSphere && sphereHit.distance < triangleDistance) {
-                material = materials[sphereHit.materialId];
                 normal = sphereHit.normal;
-                hitPosition = sphereHit.position;
-                distance = sphereHit.distance;
             } else {
                 let hit = triangleHit.intersections[0];
                 let triangle = triangles[hit.triangleIndex];
 
                 material = materials[triangle.materialId];
                 normal = triangle.normal;
-                distance = hit.distance;
-                hitPosition = origin + direction * distance;
+
             }
 
             let dot = dot(normal, skyData.sunDirection);
 
             if (inShadow) {
-                radiance += throughput * skyColor(direction) * skyData.sunIntensity * dot;
+                radiance += throughput * skyColor(direction) * dot;
             } else {
                 radiance += (vec3<f32>(1.0) * skyData.sunIntensity) * dot;
             }
@@ -209,9 +205,7 @@ fn castRay(
             if (shouldReflect) {
                 direction = reflect(direction, usedNormal);
             } else {
-                direction = normalize(
-                    refract(direction, usedNormal, eta)
-                );
+                direction = refract(direction, usedNormal, eta);
             }
 
             // Dielétrico ideal: sem absorção.
