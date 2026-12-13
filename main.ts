@@ -93,6 +93,8 @@ const buildingMaterial = new THREE.MeshPhysicalMaterial({
     });
 const building = new THREE.Mesh( buildingGeometry, buildingMaterial );
 building.rotateX(degToRad(-90));
+building.position.setY(-2.6);
+building.position.setX(-30);
 Main.sceneManager.addObject( building );
 
 const neighborhoodGeometry = await loader.loadAsync( 'models/stl/neighborhood.stl' );
@@ -106,7 +108,8 @@ const neighborhoodMaterial = new THREE.MeshPhysicalMaterial({
 const neighborhood = new THREE.Mesh( neighborhoodGeometry, neighborhoodMaterial );
 neighborhood.rotateX(degToRad(-90));
 neighborhood.position.setY(-2.6);
-// Main.sceneManager.addObject( neighborhood );
+neighborhood.position.setX(-30);
+Main.sceneManager.addObject( neighborhood );
 
 let lastTime = 0;
 let fpsHistoric: number[] = [];
